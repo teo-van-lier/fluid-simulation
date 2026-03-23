@@ -22,17 +22,17 @@ A real-time 3D water fluid simulation built with Three.js and SPH (Smoothed Part
 
 1. **Start a local server:**
    ```bash
-   # Using Python (if available)
-   python -m http.server 8000
-   
-   # Using Node.js (if available)
+   # Using Node.js (recommended)
    npx serve .
+   
+   # Or using Python (if available)
+   python -m http.server 8000
    
    # Or any other static file server
    ```
 
 2. **Open in browser:**
-   Navigate to `http://localhost:8000`
+   Navigate to `http://localhost:8000` (or appropriate port)
 
 ## Controls
 
