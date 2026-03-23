@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Water Fluid Simulation</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div id="container">
+        <canvas id="simulation-canvas"></canvas>
+        
+        <div id="controls">
+            <h2>Fluid Simulation Controls</h2>
+            
+            <div class="control-group">
+                <label for="particle-count">Particle Count: <span id="particle-count-value">1000</span></label>
+                <input type="range" id="particle-count" min="500" max="5000" value="1000" step="100">
+            </div>
+            
+            <div class="control-group">
+                <label for="viscosity">Viscosity: <span id="viscosity-value">0.01</span></label>
+                <input type="range" id="viscosity" min="0.001" max="0.1" value="0.01" step="0.001">
+            </div>
+            
+            <div class="control-group">
+                <label for="gravity">Gravity: <span id="gravity-value">9.8</span></label>
+                <input type="range" id="gravity" min="1" max="20" value="9.8" step="0.1">
+            </div>
+            
+            <div class="control-group">
+                <label for="rain-intensity">Rain Intensity: <span id="rain-intensity-value">5</span></label>
+                <input type="range" id="rain-intensity" min="0" max="20" value="5" step="1">
+            </div>
+            
+            <div class="control-group">
+                <label for="smoothing-radius">Smoothing Radius: <span id="smoothing-radius-value">0.5</span></label>
+                <input type="range" id="smoothing-radius" min="0.1" max="1.0" value="0.5" step="0.05">
+            </div>
+            
+            <div class="button-group">
+                <button id="play-pause">Pause</button>
+                <button id="reset">Reset</button>
+                <button id="add-obstacle">Add Sphere</button>
+                <button id="clear-obstacles">Clear Obstacles</button>
+            </div>
+            
+            <div class="info">
+                <p>FPS: <span id="fps">60</span></p>
+                <p>Particles: <span id="particle-info">0</span></p>
+                <p>Obstacles: <span id="obstacle-info">0</span></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- OrbitControls -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    
+    <!-- Our simulation scripts -->
+    <script src="src/utils.js"></script>
+    <script src="src/SPHPhysics.js"></script>
+    <script src="src/ParticleSystem.js"></script>
+    <script src="src/ObstacleManager.js"></script>
+    <script src="src/UIController.js"></script>
+    <script src="src/FluidSimulation.js"></script>
+    
+    <script>
+        // Initialize simulation when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            const simulation = new FluidSimulation();
+            simulation.init();
+        });
+    </script>
+</body>
+</html>
